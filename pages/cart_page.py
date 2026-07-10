@@ -1,0 +1,19 @@
+from selenium.webdriver.common.by import By
+
+from pages.base_page import BasePage
+
+
+class CartPage(BasePage):
+    URL_PATH = "cart.html"
+
+    CART_ITEMS = (By.CLASS_NAME, "cart_item")
+    CHECKOUT_BUTTON = (By.ID, "checkout")
+
+    def is_loaded(self) -> bool:
+        return self.URL_PATH in self.current_url()
+
+    def item_count(self) -> int:
+        return len(self.driver.find_elements(*self.CART_ITEMS))
+
+    def checkout(self):
+        self.click(self.CHECKOUT_BUTTON)
