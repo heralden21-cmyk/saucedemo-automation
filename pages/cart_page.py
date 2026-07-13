@@ -16,4 +16,4 @@ class CartPage(BasePage):
         return len(self.driver.find_elements(*self.CART_ITEMS))
 
     def checkout(self):
-        self.click(self.CHECKOUT_BUTTON)
+        self.click_until(self.CHECKOUT_BUTTON, lambda: "checkout-step-one" in self.current_url())

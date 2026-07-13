@@ -27,8 +27,9 @@ class InventoryPage(BasePage):
         return int(self.get_text(self.CART_BADGE)) if self.is_visible(self.CART_BADGE) else 0
 
     def go_to_cart(self):
-        self.click(self.CART_LINK)
+        self.click_until(self.CART_LINK, lambda: "cart.html" in self.current_url())
 
     def logout(self):
         self.click(self.MENU_BUTTON)
-        self.click(self.LOGOUT_LINK)
+        self.wait_until_stable(self.LOGOUT_LINK)
+        self.click_until(self.LOGOUT_LINK, lambda: "inventory.html" not in self.current_url())
