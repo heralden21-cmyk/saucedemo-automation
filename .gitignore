@@ -7,3 +7,6 @@ venv/
 *.egg-info/
 .idea/
 .vscode/
+
+reports/screenshots/
+debug_*.png
